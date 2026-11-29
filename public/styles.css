@@ -1,28 +1,23 @@
-@import "tailwindcss";
+*, ::before, ::after {
+	box-sizing: border-box;
+}
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+body {
+	margin: 0;
+}
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-	*,
-	::after,
-	::before,
-	::backdrop,
-	::file-selector-button {
-		border-color: var(--color-gray-200, currentcolor);
-	}
+sub {
+	position: relative;
+	bottom: -0.25em;
+	font-size: 75%;
+	line-height: 0;
+	vertical-align: baseline;
 }
 
 .profile {
-	--ink: #262722;
-	--quiet: #5e6258;
-	--link: #355644;
-	background: #f7f5ef;
+	--ink: #1c1c1c;
+	--quiet: #595959;
+	background: #f2f2f2;
 	color: var(--ink);
 	color-scheme: light;
 	font:
@@ -32,17 +27,20 @@
 	min-height: 100vh;
 }
 .profile .profile-shell {
-	max-width: 44rem;
+	max-width: 55rem;
 	margin: auto;
 	padding: clamp(32px, 8vw, 80px) clamp(20px, 6vw, 56px);
 }
-.profile h1 {
+.profile h1,
+.profile h2 {
 	color: inherit;
+	font-weight: 600;
+}
+.profile h1 {
 	margin: 0;
-	font:
-		400 clamp(35px, 7vw, 65px) / 1.05 Georgia,
-		serif;
-	letter-spacing: -0.045em;
+	font-size: clamp(35px, 7vw, 65px);
+	line-height: 1.05;
+	letter-spacing: -0.04em;
 }
 .profile p {
 	margin: 0;
@@ -53,7 +51,6 @@
 }
 .profile .profile-intro {
 	margin-block: 21px 14px;
-	max-width: 48ch;
 }
 .profile nav {
 	display: flex;
@@ -61,25 +58,23 @@
 	gap: 6px 21px;
 }
 .profile a {
-	color: var(--link);
+	color: var(--ink);
 	text-decoration: underline;
 	text-underline-offset: 0.22em;
 	text-decoration-thickness: 1px;
 }
 .profile a:hover {
-	text-decoration-thickness: 2px;
+	opacity: 0.7;
 }
 .profile section {
 	margin-top: 35px;
 	padding-top: 22px;
-	border-top: 1px solid #d8d9cf;
+	border-top: 1px solid #d9d9d9;
 }
 .profile h2 {
-	color: inherit;
 	margin: 0 0 15px;
-	font:
-		400 24px / 1.15 Georgia,
-		serif;
+	font-size: 24px;
+	line-height: 1.15;
 }
 .profile ul {
 	margin: 0;
@@ -91,8 +86,6 @@
 .profile small {
 	color: var(--quiet);
 	font-size: 13px;
-}
-.profile small {
 	display: block;
 }
 @media (max-width: 480px) {
