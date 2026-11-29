@@ -17,3 +17,98 @@
 		border-color: var(--color-gray-200, currentcolor);
 	}
 }
+
+.profile {
+	--ink: #262722;
+	--quiet: #5e6258;
+	--link: #355644;
+	background: #f7f5ef;
+	color: var(--ink);
+	color-scheme: light;
+	font:
+		15px / 1.65 system-ui,
+		sans-serif;
+	overflow-wrap: anywhere;
+	min-height: 100vh;
+}
+.profile .profile-shell {
+	max-width: 44rem;
+	margin: auto;
+	padding: clamp(32px, 8vw, 80px) clamp(20px, 6vw, 56px);
+}
+.profile h1 {
+	color: inherit;
+	margin: 0;
+	font:
+		400 clamp(35px, 7vw, 65px) / 1.05 Georgia,
+		serif;
+	letter-spacing: -0.045em;
+}
+.profile p {
+	margin: 0;
+}
+.profile .profile-role {
+	margin-top: 14px;
+	color: var(--quiet);
+}
+.profile .profile-intro {
+	margin-block: 21px 14px;
+	max-width: 48ch;
+}
+.profile nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 21px;
+}
+.profile a {
+	color: var(--link);
+	text-decoration: underline;
+	text-underline-offset: 0.22em;
+	text-decoration-thickness: 1px;
+}
+.profile a:hover {
+	text-decoration-thickness: 2px;
+}
+.profile section {
+	margin-top: 35px;
+	padding-top: 22px;
+	border-top: 1px solid #d8d9cf;
+}
+.profile h2 {
+	color: inherit;
+	margin: 0 0 15px;
+	font:
+		400 24px / 1.15 Georgia,
+		serif;
+}
+.profile ul {
+	margin: 0;
+	display: grid;
+	gap: 14px;
+	padding: 0;
+	list-style: none;
+}
+.profile small {
+	color: var(--quiet);
+	font-size: 13px;
+}
+.profile small {
+	display: block;
+}
+@media (max-width: 480px) {
+	.profile section {
+		margin-top: 27px;
+	}
+}
+@media (pointer: coarse) {
+	.profile nav a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		min-width: 44px;
+	}
+	.profile li a {
+		display: block;
+		min-height: 44px;
+	}
+}
