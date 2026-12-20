@@ -31,12 +31,9 @@ sub {
 	margin: auto;
 	padding: clamp(32px, 8vw, 80px) clamp(20px, 6vw, 56px);
 }
-.profile h1,
-.profile h2 {
+.profile h1 {
 	color: inherit;
 	font-weight: 600;
-}
-.profile h1 {
 	margin: 0;
 	font-size: clamp(35px, 7vw, 65px);
 	line-height: 1.05;
@@ -66,18 +63,22 @@ sub {
 .profile a:hover {
 	opacity: 0.7;
 }
-.profile section {
+.profile .publications {
 	margin-top: 35px;
 	padding-top: 22px;
 	border-top: 1px solid #d9d9d9;
 }
-.profile h2 {
-	margin: 0 0 15px;
-	font-size: 24px;
-	line-height: 1.15;
+.profile .publications summary {
+	width: fit-content;
+	color: var(--quiet);
+	cursor: pointer;
+}
+.profile .publications summary:hover {
+	color: var(--ink);
+	text-decoration: underline;
 }
 .profile ul {
-	margin: 0;
+	margin: 15px 0 0;
 	display: grid;
 	gap: 14px;
 	padding: 0;
@@ -89,11 +90,15 @@ sub {
 	display: block;
 }
 @media (max-width: 480px) {
-	.profile section {
+	.profile .publications {
 		margin-top: 27px;
 	}
 }
 @media (pointer: coarse) {
+	.profile .publications summary {
+		padding-block: 10px;
+		min-height: 44px;
+	}
 	.profile nav a {
 		display: inline-flex;
 		align-items: center;
